@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "_meta": {
+    "repo_id": "reit_property_narrative_llm",
+    "pod": "real-estate",
+    "type": "alpha-research",
+    "created": "2026-05-19",
+    "claude_avoidance": true,
+    "notes": "Real Estate pod 신설 11번째 portfolio pod 첫 instance. CLAUDE-AVOIDANCE cheap-model ensemble (Gemma + Llama + DeepSeek V3.2 bulk + Qwen 3.5 235B fallback). B1 Lock D-H 변형 + B2 Lock 5+6 integration."
+  },
+  "permissions": {
+    "allow": [
+      "Read(D:/vscode/reit_property_narrative_llm/**)",
+      "Write(D:/vscode/reit_property_narrative_llm/**)",
+      "Edit(D:/vscode/reit_property_narrative_llm/**)",
+      "Glob(D:/vscode/reit_property_narrative_llm/**)",
+      "Grep(D:/vscode/reit_property_narrative_llm/**)",
+      "Read(D:/vscode/portfolio-coordination/shared-utils/**)",
+      "Read(e:/wrds-data-courier/output/**)",
+      "Read(e:/wrds-data-courier/src/wrds_courier_client/**)",
+      "Read(D:/vscode/sloos_sector_cross_section/src/sloos_sector_cross_section/wrds_courier_adapter.py)",
+      "Read(D:/vscode/meta-harness/templates/**)",
+      "Read(D:/vscode/meta-harness/skills/**)",
+      "Read(D:/vscode/meta-harness/docs/**)",
+      "Bash(uv*)",
+      "Bash(python*)",
+      "Bash(pytest*)",
+      "Bash(pip*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git branch*)",
+      "Bash(git checkout*)",
+      "Bash(git restore*)",
+      "Bash(ls*)",
+      "Bash(cd*)",
+      "Bash(pwd*)",
+      "Bash(echo*)",
+      "Bash(cat*)",
+      "Bash(head*)",
+      "Bash(tail*)",
+      "Bash(wc*)",
+      "Bash(grep*)",
+      "Bash(find*)",
+      "Bash(jq*)",
+      "Bash(curl*)",
+      "Bash(rg*)",
+      "Bash(mkdir*)",
+      "Bash(touch*)",
+      "Bash(uv run pytest*)",
+      "Bash(uv run python*)",
+      "Bash(python -m sec_edgar_daemon*)",
+      "Read(D:/vscode/portfolio-coordination/sec-edgar-daemon/**)",
+      "Read(D:/vscode/portfolio-coordination/openrouter-config.yaml)",
+      "Bash(python D:/vscode/personal_alerts/alert.py reit_property_narrative_llm*)",
+      "Bash(python -m portfolio_coordination.mailbox.notify*)"
+    ],
+    "deny": [
+      "Bash(gh*)",
+      "Bash(git push*)",
+      "Bash(git push)",
+      "Bash(git push --*)",
+      "Write(D:/vscode/portfolio-coordination/**)",
+      "Edit(D:/vscode/portfolio-coordination/**)",
+      "Write(D:/vscode/meta-harness/**)",
+      "Edit(D:/vscode/meta-harness/**)",
+      "Write(e:/wrds-data-courier/**)",
+      "Edit(e:/wrds-data-courier/**)",
+      "Bash(git remote add*)",
+      "Bash(git remote set-url*)",
+      "Bash(curl*api.anthropic.com*)",
+      "Bash(*--live*)",
+      "Bash(*--execute*)"
+    ]
+  },
+  "env": {
+    "PROJECT_NAME": "reit_property_narrative_llm",
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONUNBUFFERED": "1",
+    "OPENROUTER_MODEL_PRIMARY_BULK_1": "google/gemma-3-27b-it",
+    "OPENROUTER_MODEL_PRIMARY_BULK_2": "meta-llama/llama-3.3-70b-instruct",
+    "OPENROUTER_MODEL_PRIMARY_BULK_3": "deepseek/deepseek-v3.2",
+    "OPENROUTER_MODEL_FALLBACK_PRIMARY": "qwen/qwen3.5-235b-a22b",
+    "OPENROUTER_MODEL_FALLBACK_SECONDARY": "deepseek/deepseek-v4-pro",
+    "OPENROUTER_CLAUDE_AVOIDANCE": "true",
+    "F2_BUDGET_CAP_USD": "15",
+    "F2_PHASE0_CAP_USD": "5",
+    "F2_SUBPERIOD_BOUND_1": "2014-01-01",
+    "F2_SUBPERIOD_BOUND_2": "2020-03-01",
+    "F2_SUBPERIOD_BOUND_3": "2022-01-01",
+    "F2_LT1_HOURS_MAX": "168",
+    "PERSONAL_ALERTS_REPO_ID": "reit_property_narrative_llm"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python D:/vscode/meta-harness/templates/hooks/check-claude-md-line-cap.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python D:/vscode/meta-harness/templates/hooks/check-audit-manifest.py"
+          }
+        ]
+      }
+    ]
+  }
+}
