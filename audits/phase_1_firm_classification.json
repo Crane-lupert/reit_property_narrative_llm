@@ -1,42 +1,42 @@
 {
-  "n_total_rows": 1221,
-  "n_new_in_run": 1221,
-  "elapsed_sec": 4641.042446136475,
+  "n_total_rows": 1473,
+  "n_new_in_run": 252,
+  "elapsed_sec": 2312.7625732421875,
   "total_cost_run": 0.0,
-  "yield_pct": 94.26699426699426,
+  "yield_pct": 93.346911065852,
   "per_vendor_label_counts": {
     "google/gemma-3-27b-it": {
-      "retail": 111,
-      "healthcare": 73,
-      "hotel": 68,
-      "apartment": 45,
-      "industrial": 32,
-      "self-storage": 27,
-      "(unparsed)": 24,
-      "data center": 16,
-      "office": 11
+      "retail": 132,
+      "hotel": 78,
+      "healthcare": 77,
+      "apartment": 53,
+      "industrial": 48,
+      "(unparsed)": 36,
+      "self-storage": 28,
+      "data center": 20,
+      "office": 19
     },
     "meta-llama/llama-3.3-70b-instruct": {
-      "retail": 98,
-      "healthcare": 73,
-      "hotel": 68,
-      "(unparsed)": 37,
-      "apartment": 36,
-      "self-storage": 35,
-      "industrial": 23,
-      "office": 21,
-      "data center": 16
+      "retail": 117,
+      "hotel": 78,
+      "healthcare": 77,
+      "(unparsed)": 52,
+      "apartment": 44,
+      "self-storage": 36,
+      "industrial": 34,
+      "office": 33,
+      "data center": 20
     },
     "deepseek/deepseek-v3.2": {
-      "retail": 114,
-      "healthcare": 73,
-      "hotel": 70,
-      "apartment": 54,
-      "self-storage": 27,
-      "industrial": 25,
-      "office": 19,
-      "data center": 16,
-      "(unparsed)": 9
+      "retail": 130,
+      "hotel": 80,
+      "healthcare": 77,
+      "apartment": 70,
+      "industrial": 43,
+      "office": 34,
+      "self-storage": 28,
+      "data center": 19,
+      "(unparsed)": 10
     }
   }
 }
