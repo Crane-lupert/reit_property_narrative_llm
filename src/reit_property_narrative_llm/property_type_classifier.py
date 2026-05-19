@@ -95,12 +95,15 @@ def _parse_label(text: str) -> str | None:
 
 def _extract_text_from_response(resp) -> str:
     """OpenRouterClient.complete returns dict (choices/usage); stub clients
-    may return plain strings. Handle both."""
+    may return plain strings. Handle both. Guarantees non-None return."""
+    if resp is None:
+        return ""
     if isinstance(resp, str):
         return resp
     if isinstance(resp, dict):
         try:
-            return resp["choices"][0]["message"]["content"]
+            content = resp["choices"][0]["message"]["content"]
+            return content if content is not None else ""
         except (KeyError, IndexError, TypeError):
             return str(resp)
     return str(resp)
