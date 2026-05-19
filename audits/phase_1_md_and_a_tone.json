@@ -1,15 +1,15 @@
 {
-  "n_rows": 1089,
-  "n_new_in_run": 651,
-  "n_filings_no_mdna_chunk": 47,
-  "elapsed_sec": 3540.7447748184204,
+  "n_rows": 1359,
+  "n_new_in_run": 270,
+  "n_filings_no_mdna_chunk": 56,
+  "elapsed_sec": 2390.5112993717194,
   "ok_rate": 1.0,
   "total_cost_run": 0.0,
   "score_distribution": {
-    "0": 580,
-    "1": 313,
-    "-1": 136,
-    "2": 51,
-    "-2": 9
+    "0": 718,
+    "1": 396,
+    "-1": 174,
+    "2": 60,
+    "-2": 11
   }
 }

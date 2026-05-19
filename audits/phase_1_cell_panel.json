@@ -1,8 +1,8 @@
 {
   "n_total_rows": 491,
-  "n_with_occ_delta": 154,
-  "n_with_tone": 370,
-  "n_with_both": 137,
+  "n_with_occ_delta": 160,
+  "n_with_tone": 438,
+  "n_with_both": 143,
   "property_type_4_distribution": {
     "retail": 287,
     "industrial": 97,
@@ -11,32 +11,32 @@
     "(unknown)": 4
   },
   "tone_direction_distribution": {
-    "null": 210,
-    "NaN": 121,
-    "optimistic": 114,
-    "cautious": 46
+    "null": 250,
+    "optimistic": 131,
+    "cautious": 57,
+    "NaN": 53
   },
   "occupancy_event_counts": {
-    "2pp": 77,
-    "5pp": 37,
-    "10pp": 22
+    "2pp": 83,
+    "5pp": 42,
+    "10pp": 27
   },
   "cell_counts": {
     "industrial__cautious": 3,
     "industrial__optimistic": 22,
-    "office__cautious": 7,
+    "office__cautious": 9,
     "office__optimistic": 1,
     "residential__optimistic": 1,
     "retail__cautious": 12,
-    "retail__optimistic": 11
+    "retail__optimistic": 13
   },
   "event_counts_2pp": {
     "industrial__cautious": 1,
     "industrial__optimistic": 17,
-    "office__cautious": 1,
+    "office__cautious": 3,
     "office__optimistic": 1,
     "residential__optimistic": 1,
     "retail__cautious": 6,
-    "retail__optimistic": 6
+    "retail__optimistic": 8
   }
 }
