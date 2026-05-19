@@ -54,17 +54,24 @@ Reply with ONLY the integer score (-2, -1, 0, 1, or 2). No explanation."""
 
 
 def extract_mdna_chunk(html: str, max_chars: int = 5000) -> str:
-    """Find Item 7 MD&A section (2nd occurrence = body, 1st = TOC)."""
+    """Find Item 7 MD&A section (2nd occurrence = body, 1st = TOC).
+
+    Apostrophe class includes both ASCII `'` (U+0027) and Unicode right-single-quote
+    `’` since many DFIN-generated REIT 10-Ks use the typographic variant.
+    """
     soup = BeautifulSoup(html, "lxml")
     text = soup.get_text("\n", strip=True)
+    # `management's` or `management’s` or `management's` (with whitespace)
+    apos = r"[’'\s]"
     pat = re.compile(
-        r"item\s*7[\.\s\|]{1,5}management['\s]+s\s+discussion", re.IGNORECASE,
+        rf"item\s*7[\.\s\| ]{{1,5}}management{apos}+s\s+discussion",
+        re.IGNORECASE,
     )
     matches = list(pat.finditer(text))
     if len(matches) >= 2:
         start = matches[1].end()
         return text[start:start + max_chars]
-    pat2 = re.compile(r"management['\s]+s\s+discussion\s+and\s+analysis", re.IGNORECASE)
+    pat2 = re.compile(rf"management{apos}+s\s+discussion\s+and\s+analysis", re.IGNORECASE)
     matches2 = list(pat2.finditer(text))
     if len(matches2) >= 2:
         start = matches2[1].end()
