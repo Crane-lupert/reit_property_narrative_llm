@@ -79,6 +79,106 @@ def extract_from_html(
     ]
 
 
+PROPERTY_HEADER_KEYWORDS = (
+    "square feet", "sq ft", "rentable", "occupancy", "occupied",
+    "number of buildings", "property name", "properties", "location",
+)
+
+
+def _is_property_table_header(headers: list[str]) -> bool:
+    """Detect property-listing tables via header keyword overlap."""
+    h_text = " ".join(headers).lower()
+    hits = sum(1 for kw in PROPERTY_HEADER_KEYWORDS if kw in h_text)
+    return hits >= 2
+
+
+def _norm_cell(s: str) -> str:
+    return s.replace("\xa0", " ").strip() if s else ""
+
+
+def _table_text_blob(tbl, max_chars: int = 800) -> str:
+    """Concatenate first few non-empty rows for header inspection."""
+    blob = []
+    for tr in tbl.find_all("tr")[:5]:
+        cells = [_norm_cell(td.get_text(" ", strip=True)) for td in tr.find_all(["td", "th"])]
+        blob.extend(c for c in cells if c)
+        if sum(len(c) for c in blob) > max_chars:
+            break
+    return " ".join(blob).lower()
+
+
+def extract_property_tables_html(
+    html: str,
+    *,
+    cik: str,
+    fiscal_year: int,
+    accession: str,
+) -> list[PropertyRow]:
+    """Parse <table> tags that look like property listings.
+
+    Strategy:
+      1. Find all <table> tags
+      2. Detect property-listing tables via top-5-rows keyword overlap
+      3. For each data row, extract (name, location, sqft, occupancy) heuristically
+    """
+    soup = BeautifulSoup(html, "lxml")
+    rows: list[PropertyRow] = []
+    for tbl in soup.find_all("table"):
+        blob = _table_text_blob(tbl)
+        hits = sum(1 for kw in PROPERTY_HEADER_KEYWORDS if kw in blob)
+        if hits < 2:
+            continue
+        for tr in tbl.find_all("tr"):
+            raw_cells = [_norm_cell(td.get_text(" ", strip=True)) for td in tr.find_all(["td", "th"])]
+            cells = [c for c in raw_cells if c]
+            if len(cells) < 3:
+                continue
+            name = cells[0]
+            if len(name) < 3 or name.lower() in (
+                "total", "subtotal", "properties", "office", "industrial", "retail",
+                "apartment", "healthcare", "data center", "hotel", "self-storage",
+                "location", "% occupied", "net rentable square feet",
+                "number of buildings", "property name",
+            ):
+                continue
+            # location: cell with City, ST pattern
+            loc = next((c for c in cells if re.search(r"[A-Za-z]+,\s*[A-Z]{2}", c)), "")
+            # occupancy: cell with "##.#" followed elsewhere by "%", or "##.# %"
+            occ = None
+            for c in cells:
+                m = re.search(r"(?<![\d,])(\d{1,3}(?:\.\d+)?)\s*%?\s*$", c)
+                if m:
+                    try:
+                        val = float(m.group(1))
+                        if 0 < val <= 100:
+                            occ = val
+                            break
+                    except Exception:
+                        pass
+            # sqft: largest digit-comma numeric
+            sqft = None
+            for c in cells:
+                m = re.search(r"^[\d,]{4,}$", c.replace(" ", ""))
+                if m:
+                    try:
+                        val = float(c.replace(",", "").replace(" ", ""))
+                        if val > 1000 and (sqft is None or val > sqft):
+                            sqft = val
+                    except Exception:
+                        pass
+            if loc == "" and occ is None and sqft is None:
+                continue
+            rows.append(PropertyRow(
+                cik=cik, fiscal_year=fiscal_year, accession=accession,
+                name=name, location=loc,
+                property_type_freetext="",
+                gross_leasable_sqft=sqft,
+                occupancy_pct=occ,
+                lease_terms=None,
+            ))
+    return rows
+
+
 def extraction_yield(rows_observed: int, filings_attempted: int) -> float:
     if filings_attempted <= 0:
         return 0.0

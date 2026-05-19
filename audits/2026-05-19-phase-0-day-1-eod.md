@@ -206,6 +206,22 @@ CLAUDE-AVOIDANCE working as intended: bulk pilot completed at <1% of Phase 0 bud
 
 ---
 
+## §6.5 정정 (2026-05-19 turn 2)
+
+**이전 진술 정정**: 본 audit 초안 작성 시 §6.2 "Phase 1 prerequisites" 안 "10-Q narrative tone extraction" 을 daemon scope blocker 로 잘못 분류한 시점이 있었음. 사용자 질문 후 재확인 결과:
+
+- `shared_utils.sec_client.FilingType` 은 `Literal['upload-corresp', 'schedule-13d-13g', 'audit-10k', '10-K', '13F']` 으로 정의되어 있지만, 이는 `fetch_from_cache_or_queue()` 의 type hint 일 뿐, **daemon 실제 capability 제약은 아님**.
+- `request_search_enqueue()` 의 docstring 명시: *"filing_type is the LOGICAL bucket name for daemon cache layout; SEC form filtering is done via `forms`. **Not constrained to the FilingType Literal because new buckets are added daemon-side.**"*
+- Python `Literal` 은 type-check hint, 런타임 강제 없음. 실측: `fetch_from_cache_or_queue(filing_type="10-Q")` 호출 → queue 파일 정상 작성 (Prologis CIK 0001045609, filing_type="10-Q", request_id ea33f362).
+- 즉 **daemon 은 10-Q (그리고 다른 모든 SEC form) 받을 수 있음**. 단 현재 cache 안 10-Q 가 0건 (다른 portfolio projects 가 enqueue 한 적 없어서). Daemon 이 polite-rate (2s/req) 으로 fetch 하면 31 REITs × ~50 10-Q ≈ 1500 fetches = wall-clock ~50분~수시간.
+
+**Updated §6.2 Phase 1 prerequisites**:
+- 10-Q narrative tone scoring **가능** — daemon enqueue 후 fetch 대기
+- 31 REITs × annual 10-Ks 만으로도 annual MD&A tone (10-K Item 7) 분석 가능
+- Quarterly cadence 가 진짜 필요한 시점 (Phase 1 후반) 에 10-Q bulk enqueue 가능
+
+---
+
 ## §7 작성 / 서명
 
 - 작성자: F2 autopilot agent (CLAUDE-AVOIDANCE — only Gemma + Llama + DeepSeek used, ZERO Claude API calls)
