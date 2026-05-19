@@ -86,8 +86,11 @@ def main() -> int:
     universe["cik_pad10"] = universe["cik"].astype(str).str.zfill(10)
     name_map = dict(zip(universe["cik_pad10"], universe["company_name"]))
 
-    cache_state = pd.read_parquet("D:/vscode/reit_property_narrative_llm/data/checkpoints/edgar_reit_cache_state.parquet")
+    v2_path = Path("D:/vscode/reit_property_narrative_llm/data/checkpoints/edgar_reit_cache_state_v2.parquet")
+    v1_path = Path("D:/vscode/reit_property_narrative_llm/data/checkpoints/edgar_reit_cache_state.parquet")
+    cache_state = pd.read_parquet(v2_path if v2_path.exists() else v1_path)
     target_ciks = set(cache_state["cik"].tolist())
+    print(f"Target CIK count: {len(target_ciks)} (source: {v2_path.name if v2_path.exists() else v1_path.name})")
 
     done = load_checkpoint("md_and_a_tone")
     done_keys: set = set()
