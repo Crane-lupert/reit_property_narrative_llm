@@ -1,0 +1,35 @@
+{
+  "phase_0_cache_observed": {
+    "n_cached_firms": 31,
+    "total_cached_filings": 407,
+    "mean_filings_per_firm": 13.1,
+    "estimated_firm_quarters_cached": 1628
+  },
+  "p0_k1_estimate_from_cache": {
+    "shift_rate_assumed_lo_hi": [
+      0.05,
+      0.15
+    ],
+    "n_pair_estimated_lo": 81,
+    "n_pair_estimated_hi": 244,
+    "phase_0_pass_likely": true
+  },
+  "p0_k1b_estimate_from_cache": {
+    "n_tuple_phase0_cache": 1221,
+    "phase_0_pass_likely": false
+  },
+  "p1_full_sample_projection": {
+    "fs_firm_quarters_universe": 39256,
+    "fs_n_pair_lo_hi": [
+      1962,
+      5888
+    ],
+    "fs_n_tuple_lo_hi": [
+      8832,
+      20609
+    ],
+    "p0_k1_full_likely_pass": true,
+    "p0_k1b_full_likely_pass": true
+  },
+  "audit_note": "Estimates only. Real P0-K1 + P0-K1b count happens at Phase 1 after full LLM extraction across 701-firm Compustat REIT universe. Phase 0 data (31 cached REITs, 407 cached 10-K filings) is a Day 1 dry-run subset."
+}

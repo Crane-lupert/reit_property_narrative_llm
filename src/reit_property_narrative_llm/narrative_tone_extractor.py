@@ -80,14 +80,16 @@ def score_single(
     if client is None:
         from shared_utils.openrouter_client import OpenRouterClient  # type: ignore
         client = OpenRouterClient(project="reit_property_narrative_llm")
-    raw = client.complete(model=vendor, prompt=prompt, max_tokens=4, temperature=0.0)
+    resp = client.complete(model=vendor, prompt=prompt, max_tokens=4, temperature=0.0)
+    from .property_type_classifier import _extract_text_from_response
+    raw_text = _extract_text_from_response(resp)
     return ToneResult(
         vendor=vendor,
         cik=cik,
         fiscal_quarter=fiscal_quarter,
         property_type=property_type,
-        score=_parse_score(raw),
-        raw_response=raw,
+        score=_parse_score(raw_text),
+        raw_response=raw_text,
     )
 
 

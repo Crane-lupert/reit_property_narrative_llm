@@ -1,0 +1,32 @@
+{
+  "n_units": 50,
+  "n_classification_rows": 150,
+  "n_ok": 145,
+  "n_failed": 5,
+  "yield_pct": 96.66666666666667,
+  "total_cost_usd": 0.0,
+  "per_vendor_label_counts": {
+    "google/gemma-3-27b-it": {
+      "retail": 20,
+      "hotel": 14,
+      "healthcare": 10,
+      "self-storage": 5,
+      "industrial": 1
+    },
+    "meta-llama/llama-3.3-70b-instruct": {
+      "retail": 16,
+      "hotel": 14,
+      "healthcare": 10,
+      "(unparsed)": 5,
+      "self-storage": 5
+    },
+    "deepseek/deepseek-v3.2": {
+      "retail": 16,
+      "hotel": 14,
+      "healthcare": 10,
+      "self-storage": 8,
+      "industrial": 1,
+      "office": 1
+    }
+  }
+}

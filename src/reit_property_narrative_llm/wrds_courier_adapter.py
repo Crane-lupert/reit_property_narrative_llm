@@ -44,8 +44,21 @@ REQUIRED_SCHEMAS: dict[str, list[str]] = {
     "crsp_a_stock": ["dsf", "msf", "dsenames"],
     "comp_na_daily_all": ["company", "names", "funda"],
     "comp_segments_hist_daily": ["wrds_segmerged"],
-    "wrdsapps_subsidiary": ["wrds_subsidiary"],
-    "tr_ibes": ["det_epsus", "statsumu"],
+    "wrdsapps_subsidiary": ["wrds_relationships"],
+    "tr_ibes": ["det_epsus", "statsumu_epsus"],
+}
+
+# Courier-side CSV strict-mode parsing errors on these IBES tables (one row
+# with embedded comma trips DuckDB's strict CSV parser at view-creation time).
+# Workaround: bypass the courier view and read the CSV directly with
+# ignore_errors=true. Day 1 P0-K3 evidence: tr_ibes.det_epsus.csv.gz line 1960525
+# (`ADVO, INC.`) embedded-comma break; tr_ibes.statsumu_epsus.csv.gz line 193130
+# (`BLUE APRON HOLDINGS, INC.`).
+IBES_CSV_WORKAROUND_PATHS: dict[str, str] = {
+    "tr_ibes.det_epsus":
+        "E:/wrds-data-courier/output/dump/tr_ibes.det_epsus.csv.gz",
+    "tr_ibes.statsumu_epsus":
+        "E:/wrds-data-courier/output/dump/tr_ibes.statsumu_epsus.csv.gz",
 }
 
 
@@ -53,16 +66,41 @@ def resolve(schema: str, table: str) -> str:
     return f"{schema}.{table}"
 
 
+def _csv_workaround_query(fq: str, sql_template: str):
+    """Run sql_template against the IBES CSV bypass when the courier view fails."""
+    csv_path = IBES_CSV_WORKAROUND_PATHS[fq]
+    _, _, _, query, _ = _import_courier()
+    # Replace FROM <fq> with FROM read_csv_auto('<path>', ignore_errors=true)
+    src = f"read_csv_auto('{csv_path}', ignore_errors=true)"
+    return query(sql_template.replace(fq, src))
+
+
 def usage_check(schema: str, table: str) -> dict[str, Any]:
     """5-step USAGE check on (schema, table). Returns diagnostic dict.
 
     On any failure, `ok=False` and `error` carries the first failure string.
-    Caller raises P0-K3 if any required table returns ok=False.
+    Caller raises P0-K3 if any required table returns ok=False. Tables in
+    IBES_CSV_WORKAROUND_PATHS bypass the courier view and read CSV directly.
     """
     fq = resolve(schema, table)
-    result: dict[str, Any] = {"fq": fq, "ok": False, "error": None}
+    result: dict[str, Any] = {"fq": fq, "ok": False, "error": None, "via": "courier_view"}
+    use_workaround = fq in IBES_CSV_WORKAROUND_PATHS
     try:
         describe_table, _list_schemas, _open_db, query, _schema_info = _import_courier()
+        if use_workaround:
+            result["via"] = "csv_ignore_errors"
+            sample = _csv_workaround_query(fq, f"SELECT * FROM {fq} LIMIT 1")
+            if sample is None or len(sample) == 0:
+                result["error"] = f"CSV-workaround SELECT 1 from {fq} empty"
+                return result
+            cnt_df = _csv_workaround_query(fq, f"SELECT COUNT(*) AS n FROM {fq}")
+            cnt = int(cnt_df["n"].iloc[0])
+            if cnt == 0:
+                result["error"] = f"CSV-workaround {fq} row count 0"
+                return result
+            result.update({"ok": True, "n_rows": cnt, "n_cols": len(sample.columns)})
+            return result
+
         meta = query(
             f"SELECT table_name FROM information_schema.tables "
             f"WHERE table_schema = '{schema}' AND table_name = '{table}'"
@@ -70,7 +108,7 @@ def usage_check(schema: str, table: str) -> dict[str, Any]:
         if meta is None or len(meta) == 0:
             result["error"] = f"table {fq} not visible in information_schema"
             return result
-        cols = describe_table(fq)
+        cols = describe_table(schema, table)
         if cols is None or len(cols) == 0:
             result["error"] = f"DESCRIBE {fq} returned empty"
             return result

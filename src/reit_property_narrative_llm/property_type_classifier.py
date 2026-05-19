@@ -93,6 +93,19 @@ def _parse_label(text: str) -> str | None:
     return None
 
 
+def _extract_text_from_response(resp) -> str:
+    """OpenRouterClient.complete returns dict (choices/usage); stub clients
+    may return plain strings. Handle both."""
+    if isinstance(resp, str):
+        return resp
+    if isinstance(resp, dict):
+        try:
+            return resp["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError):
+            return str(resp)
+    return str(resp)
+
+
 def classify_single(vendor: str, property_record: dict, client=None) -> ClassificationResult:
     _assert_not_claude(vendor)
     prompt = PROMPT_TEMPLATE.format(**{
@@ -105,13 +118,14 @@ def classify_single(vendor: str, property_record: dict, client=None) -> Classifi
     if client is None:
         from shared_utils.openrouter_client import OpenRouterClient  # type: ignore
         client = OpenRouterClient(project="reit_property_narrative_llm")
-    raw = client.complete(model=vendor, prompt=prompt, max_tokens=8, temperature=0.0)
-    label = _parse_label(raw) or "office"
+    resp = client.complete(model=vendor, prompt=prompt, max_tokens=8, temperature=0.0)
+    raw_text = _extract_text_from_response(resp)
+    label = _parse_label(raw_text) or "office"
     return ClassificationResult(
         vendor=vendor,
         property_id=str(property_record.get("name", "")),
         label=label,
-        raw_response=raw,
+        raw_response=raw_text,
     )
 
 

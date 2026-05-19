@@ -1,0 +1,54 @@
+{
+  "n_units_full": 50,
+  "n_units_kappa_full": 45,
+  "n_units_kappa_n20": 20,
+  "kappa_3vendor_full": 1.0,
+  "kappa_3vendor_n20": 1.0,
+  "p0_k4_full": {
+    "ok": true,
+    "kappa": 1.0,
+    "kappa_min": 0.6,
+    "trigger": null,
+    "next_action": "PASS"
+  },
+  "p0_k4_n20": {
+    "ok": true,
+    "kappa": 1.0,
+    "kappa_min": 0.6,
+    "trigger": null,
+    "next_action": "PASS"
+  },
+  "vendor_sanity": {
+    "ok": true,
+    "min_required": 4,
+    "per_vendor": {
+      "google/gemma-3-27b-it": 5,
+      "meta-llama/llama-3.3-70b-instruct": 4,
+      "deepseek/deepseek-v3.2": 6
+    },
+    "trigger": null
+  },
+  "per_vendor_label_counts": {
+    "google/gemma-3-27b-it": {
+      "retail": 20,
+      "hotel": 14,
+      "healthcare": 10,
+      "self-storage": 5,
+      "industrial": 1
+    },
+    "meta-llama/llama-3.3-70b-instruct": {
+      "retail": 16,
+      "hotel": 14,
+      "healthcare": 10,
+      "self-storage": 5
+    },
+    "deepseek/deepseek-v3.2": {
+      "retail": 16,
+      "hotel": 14,
+      "healthcare": 10,
+      "self-storage": 8,
+      "industrial": 1,
+      "office": 1
+    }
+  }
+}
