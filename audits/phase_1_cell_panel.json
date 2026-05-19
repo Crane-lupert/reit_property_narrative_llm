@@ -1,0 +1,35 @@
+{
+  "n_total_rows": 407,
+  "n_with_occ_delta": 154,
+  "n_with_tone": 140,
+  "n_with_both": 47,
+  "property_type_4_distribution": {
+    "retail": 254,
+    "industrial": 74,
+    "residential": 52,
+    "office": 23,
+    "(unknown)": 4
+  },
+  "tone_direction_distribution": {
+    "NaN": 267,
+    "null": 74,
+    "optimistic": 43,
+    "cautious": 23
+  },
+  "occupancy_event_counts": {
+    "2pp": 77,
+    "5pp": 37,
+    "10pp": 22
+  },
+  "cell_counts": {
+    "office__cautious": 4,
+    "residential__optimistic": 1,
+    "retail__cautious": 7,
+    "retail__optimistic": 11
+  },
+  "event_counts_2pp": {
+    "residential__optimistic": 1,
+    "retail__cautious": 2,
+    "retail__optimistic": 6
+  }
+}

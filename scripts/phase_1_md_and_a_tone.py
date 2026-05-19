@@ -97,7 +97,23 @@ def main() -> int:
     t0 = time.time()
     n_new = 0
     n_empty = 0
-    for cache_key, data in iter_cached("10-K"):
+    n_skip_race = 0
+
+    def _safe_iter():
+        """Wrap iter_cached so daemon-induced FileNotFoundError race on new
+        file writes doesn't kill the long-running batch."""
+        it = iter_cached("10-K")
+        while True:
+            try:
+                yield next(it)
+            except StopIteration:
+                return
+            except FileNotFoundError:
+                nonlocal n_skip_race
+                n_skip_race += 1
+                continue
+
+    for cache_key, data in _safe_iter():
         cik = data.get("cik", "")
         if cik not in target_ciks:
             continue
