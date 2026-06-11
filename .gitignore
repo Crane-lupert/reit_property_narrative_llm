@@ -23,3 +23,9 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Added 2026-06-11 v2 ??sensitive .claude (skills/hooks KEEP)
+.claude/settings.json
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
