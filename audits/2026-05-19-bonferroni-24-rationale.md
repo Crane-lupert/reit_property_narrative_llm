@@ -69,7 +69,7 @@ Three inflation pathways researchers commonly miss:
 
 | Repo | K | Cells |
 |---|---:|---|
-| sloos_sector_cross_section (LAYER A LOCKED) | 33 | 11 GICS sectors × 3 horizons |
+| <sibling-S1> (LAYER A LOCKED) | 33 | 11 GICS sectors × 3 horizons |
 | F6 clinical-trial (LAYER A) | typically 16-24 | sub-segment × horizons |
 | **F2 (this repo)** | **24** | 4 property × 2 direction × 3 horizons |
 

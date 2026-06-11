@@ -193,7 +193,7 @@ User-explicit instruction: write `<internal>/meta-harness/audits\2026-05-19-F2-r
 
 Per launch §6 "Mechanical kill → priority alert":
 ```
-python <internal>/personal_alerts/alert.py reit_property_narrative_llm --priority --body "F2 Phase 1 close → frozen-two-layer per P1-K1 (0/24 PASS Bonferroni-24, F1-1 cell-min violation). Option D — directional finding (retail × optimistic 30d CAR -3.2% n=14) preserved as recovery anchor for next Real Estate pod instance. 0 Claude API calls / spend $0.59/$15."
+python <internal>/<alert-script>/alert.py reit_property_narrative_llm --priority --body "F2 Phase 1 close → frozen-two-layer per P1-K1 (0/24 PASS Bonferroni-24, F1-1 cell-min violation). Option D — directional finding (retail × optimistic 30d CAR -3.2% n=14) preserved as recovery anchor for next Real Estate pod instance. 0 Claude API calls / spend $0.59/$15."
 ```
 
 ### 8.4 Next instance launch readiness
