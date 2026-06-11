@@ -20,7 +20,7 @@ from reit_property_narrative_llm.layer_a import (
     run_bonferroni_24_cell_ttest,
 )
 
-AUDIT_OUT = Path("D:/vscode/reit_property_narrative_llm/audits") / "phase_1_eod.json"
+AUDIT_OUT = Path("<internal>/reit_property_narrative_llm/audits") / "phase_1_eod.json"
 
 
 def main() -> int:
@@ -28,7 +28,7 @@ def main() -> int:
     # This script consumes data/checkpoints/event_panel.parquet (output of LLM
     # batch + CAR engine) and runs Layer A.
     import pandas as pd
-    panel_path = Path("D:/vscode/reit_property_narrative_llm/data/checkpoints/event_panel.parquet")
+    panel_path = Path("<internal>/reit_property_narrative_llm/data/checkpoints/event_panel.parquet")
     if not panel_path.exists():
         print(f"DEFER: missing {panel_path}. Run full LLM extraction first.")
         return 0

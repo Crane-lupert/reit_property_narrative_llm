@@ -17,7 +17,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-_COORD_SUTILS = Path("D:/vscode/portfolio-coordination/shared-utils")
+_COORD_SUTILS = Path("<internal>/portfolio-coordination/shared-utils")
 if str(_COORD_SUTILS) not in sys.path:
     sys.path.insert(0, str(_COORD_SUTILS))
 
@@ -40,7 +40,7 @@ REIT_PROPERTY_FORMS = (FORM_10K, FORM_10Q, FORM_8K)
 def fetch_filing(cik: str, form: str, accession: str | None = None, cache_root: Path | None = None) -> dict:
     """Fetch and cache a filing. Returns dict with {html_path, accession, form, cik}."""
     from shared_utils.sec_client import fetch_filing_html  # type: ignore
-    cache_root = cache_root or Path("D:/vscode/reit_property_narrative_llm/data/cache/edgar")
+    cache_root = cache_root or Path("<internal>/reit_property_narrative_llm/data/cache/edgar")
     out_dir = cache_root / cik / form
     out_dir.mkdir(parents=True, exist_ok=True)
     return fetch_filing_html(cik=cik, form=form, accession=accession, out_dir=out_dir)

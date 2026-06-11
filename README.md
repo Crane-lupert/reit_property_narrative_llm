@@ -24,5 +24,5 @@ Governance (§4.7):
 
 **Day 1 OBLIGATORY FIRST TASK** (7 sub-tasks): CRSP REIT universe + REIT 10-K Item 1 dry-run + LLM pilot n=50 + pair sufficiency + κ pilot n=20 + Gate K early preview + Phase 1.5 scaffold.
 
-Reference: D:/vscode/meta-harness/audits/2026-05-19-F2-*
+Reference: <internal>/meta-harness/audits/2026-05-19-F2-*
 See CLAUDE.md.

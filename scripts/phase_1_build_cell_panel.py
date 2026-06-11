@@ -27,7 +27,7 @@ from statistics import median
 import numpy as np
 import pandas as pd
 
-_COORD = Path(os.environ.get("PORTFOLIO_COORD_ROOT", "D:/vscode/portfolio-coordination"))
+_COORD = Path(os.environ.get("PORTFOLIO_COORD_ROOT", "<internal>/portfolio-coordination"))
 sys.path.insert(0, str(_COORD / "shared-utils"))
 from dotenv import load_dotenv
 load_dotenv(_COORD / ".env")
@@ -127,7 +127,7 @@ def main() -> int:
             evt = with_both[with_both["occ_event_2pp"]].groupby(["property_type_4", "tone_direction"]).size().to_dict()
             summary["event_counts_2pp"] = {f"{k[0]}__{k[1]}": int(v) for k, v in evt.items()}
 
-    audit_out = Path("D:/vscode/reit_property_narrative_llm/audits/phase_1_cell_panel.json")
+    audit_out = Path("<internal>/reit_property_narrative_llm/audits/phase_1_cell_panel.json")
     audit_out.write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
     print(json.dumps(summary, indent=2, default=str))
     return 0

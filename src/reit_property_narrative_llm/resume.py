@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-CHECKPOINT_ROOT = Path("D:/vscode/reit_property_narrative_llm/data/checkpoints")
+CHECKPOINT_ROOT = Path("<internal>/reit_property_narrative_llm/data/checkpoints")
 
 
 def _ensure_root() -> Path:

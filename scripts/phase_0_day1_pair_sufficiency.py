@@ -23,9 +23,9 @@ from reit_property_narrative_llm.pair_sufficiency_check import (
     pair_sufficiency_full,
 )
 
-DATA_ROOT = Path("D:/vscode/reit_property_narrative_llm/data")
+DATA_ROOT = Path("<internal>/reit_property_narrative_llm/data")
 CHECKPOINTS = DATA_ROOT / "checkpoints"
-AUDIT_OUT = Path("D:/vscode/reit_property_narrative_llm/audits") / "phase_0_day1_pair_sufficiency.json"
+AUDIT_OUT = Path("<internal>/reit_property_narrative_llm/audits") / "phase_0_day1_pair_sufficiency.json"
 
 
 def _try_count_pairs(panel: pd.DataFrame) -> dict:

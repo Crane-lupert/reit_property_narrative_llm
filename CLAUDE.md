@@ -177,6 +177,6 @@ V4 paste 후 first action:
 - Reference-validation: `meta-harness/audits/2026-05-19-F2-reference-validation.md`
 - Prior-art strict 5-stage: `meta-harness/audits/2026-05-19-F2-prior-art-strict-checklist-applied.md`
 - B1 ABANDONED Lock D-H 변형 출처: `meta-harness/audits/2026-05-18-B1-abandoned-postmortem.md`
-- B2 FROZEN-TWO-LAYER Lock 5+6 출처: `D:/vscode/subsidiary_credit_spillover_llm/FROZEN_TWO_LAYER.md`
+- B2 FROZEN-TWO-LAYER Lock 5+6 출처: `<internal>/subsidiary_credit_spillover_llm/FROZEN_TWO_LAYER.md`
 - epa_enforcement_llm cheap-model 3-vendor precedent: `meta-harness/audits/2026-05-11-epa-enforcement-llm-launch-design.md`
 - CT2+E3 architecture retire (Gate O): `docs/portfolio-research-rules.md` §5.8.1

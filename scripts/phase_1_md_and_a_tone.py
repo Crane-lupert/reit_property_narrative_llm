@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pandas as pd
 
-_COORD = Path(os.environ.get("PORTFOLIO_COORD_ROOT", "D:/vscode/portfolio-coordination"))
+_COORD = Path(os.environ.get("PORTFOLIO_COORD_ROOT", "<internal>/portfolio-coordination"))
 sys.path.insert(0, str(_COORD / "shared-utils"))
 from dotenv import load_dotenv
 load_dotenv(_COORD / ".env")
@@ -84,12 +84,12 @@ def extract_mdna_chunk(html: str, max_chars: int = 5000) -> str:
 
 
 def main() -> int:
-    universe = pd.read_parquet("D:/vscode/reit_property_narrative_llm/data/checkpoints/reit_universe.parquet")
+    universe = pd.read_parquet("<internal>/reit_property_narrative_llm/data/checkpoints/reit_universe.parquet")
     universe["cik_pad10"] = universe["cik"].astype(str).str.zfill(10)
     name_map = dict(zip(universe["cik_pad10"], universe["company_name"]))
 
-    v2_path = Path("D:/vscode/reit_property_narrative_llm/data/checkpoints/edgar_reit_cache_state_v2.parquet")
-    v1_path = Path("D:/vscode/reit_property_narrative_llm/data/checkpoints/edgar_reit_cache_state.parquet")
+    v2_path = Path("<internal>/reit_property_narrative_llm/data/checkpoints/edgar_reit_cache_state_v2.parquet")
+    v1_path = Path("<internal>/reit_property_narrative_llm/data/checkpoints/edgar_reit_cache_state.parquet")
     cache_state = pd.read_parquet(v2_path if v2_path.exists() else v1_path)
     target_ciks = set(cache_state["cik"].tolist())
     print(f"Target CIK count: {len(target_ciks)} (source: {v2_path.name if v2_path.exists() else v1_path.name})")
@@ -184,7 +184,7 @@ def main() -> int:
         "total_cost_run": float(df["cost_usd"].sum()),
         "score_distribution": df["score"].value_counts().to_dict() if len(df) else {},
     }
-    out = Path("D:/vscode/reit_property_narrative_llm/audits/phase_1_md_and_a_tone.json")
+    out = Path("<internal>/reit_property_narrative_llm/audits/phase_1_md_and_a_tone.json")
     out.write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
     print(json.dumps(summary, indent=2, default=str))
     return 0

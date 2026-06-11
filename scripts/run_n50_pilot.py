@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
-_COORD = Path(os.environ.get("PORTFOLIO_COORD_ROOT", "D:/vscode/portfolio-coordination"))
+_COORD = Path(os.environ.get("PORTFOLIO_COORD_ROOT", "<internal>/portfolio-coordination"))
 sys.path.insert(0, str(_COORD / "shared-utils"))
 from dotenv import load_dotenv
 load_dotenv(_COORD / ".env")
@@ -53,7 +53,7 @@ Category label:"""
 
 
 def main() -> int:
-    pilot = pd.read_parquet("D:/vscode/reit_property_narrative_llm/data/checkpoints/property_pilot_units.parquet")
+    pilot = pd.read_parquet("<internal>/reit_property_narrative_llm/data/checkpoints/property_pilot_units.parquet")
     print(f"Loaded {len(pilot)} pilot units")
     client = OpenRouterClient(project="reit_property_narrative_llm")
 
@@ -94,7 +94,7 @@ def main() -> int:
             print(f"  progress: {i+1}/{len(pilot)} units, elapsed {elapsed:.0f}s, spent ${spent:.4f}")
 
     df = pd.DataFrame(rows)
-    df.to_parquet("D:/vscode/reit_property_narrative_llm/data/checkpoints/property_type_pilot.parquet", index=False)
+    df.to_parquet("<internal>/reit_property_narrative_llm/data/checkpoints/property_type_pilot.parquet", index=False)
     print(f"\nSaved {len(df)} classification rows")
 
     # Summary
@@ -110,7 +110,7 @@ def main() -> int:
             for v in VENDOR_BULK
         },
     }
-    out_audit = Path("D:/vscode/reit_property_narrative_llm/audits/phase_0_n50_pilot.json")
+    out_audit = Path("<internal>/reit_property_narrative_llm/audits/phase_0_n50_pilot.json")
     out_audit.write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
     print(json.dumps(summary, indent=2, default=str))
     return 0

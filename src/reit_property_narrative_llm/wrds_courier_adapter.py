@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-_COURIER_SRC = Path("e:/wrds-data-courier/src")
+_COURIER_SRC = Path("<wrds-dump>/src")
 if str(_COURIER_SRC) not in sys.path:
     sys.path.insert(0, str(_COURIER_SRC))
 
@@ -56,9 +56,9 @@ REQUIRED_SCHEMAS: dict[str, list[str]] = {
 # (`BLUE APRON HOLDINGS, INC.`).
 IBES_CSV_WORKAROUND_PATHS: dict[str, str] = {
     "tr_ibes.det_epsus":
-        "E:/wrds-data-courier/output/dump/tr_ibes.det_epsus.csv.gz",
+        "<wrds-dump>/output/dump/tr_ibes.det_epsus.csv.gz",
     "tr_ibes.statsumu_epsus":
-        "E:/wrds-data-courier/output/dump/tr_ibes.statsumu_epsus.csv.gz",
+        "<wrds-dump>/output/dump/tr_ibes.statsumu_epsus.csv.gz",
 }
 
 

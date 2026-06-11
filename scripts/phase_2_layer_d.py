@@ -24,7 +24,7 @@ from reit_property_narrative_llm.walk_forward import (
     walk_forward_decision,
 )
 
-AUDIT_OUT = Path("D:/vscode/reit_property_narrative_llm/audits") / "phase_2_eod.json"
+AUDIT_OUT = Path("<internal>/reit_property_narrative_llm/audits") / "phase_2_eod.json"
 
 
 def _sharpe_fn(panel: pd.DataFrame, horizon_days: int) -> float:
@@ -32,7 +32,7 @@ def _sharpe_fn(panel: pd.DataFrame, horizon_days: int) -> float:
 
 
 def main() -> int:
-    panel_path = Path("D:/vscode/reit_property_narrative_llm/data/checkpoints/event_panel.parquet")
+    panel_path = Path("<internal>/reit_property_narrative_llm/data/checkpoints/event_panel.parquet")
     if not panel_path.exists():
         print(f"DEFER: missing {panel_path}.")
         return 0
@@ -42,7 +42,7 @@ def main() -> int:
     layer_d_dec = phase_2_layer_d_decision(sharpes)
 
     # Gate L sweep (engine-agnostic; assumes upstream computed shifted alphas)
-    shifted_alphas_path = Path("D:/vscode/reit_property_narrative_llm/data/checkpoints/shifted_alphas.json")
+    shifted_alphas_path = Path("<internal>/reit_property_narrative_llm/data/checkpoints/shifted_alphas.json")
     if shifted_alphas_path.exists():
         shifted_alphas = {int(k): float(v) for k, v in json.loads(shifted_alphas_path.read_text()).items()}
         sweep = shift_sweep(panel, shifted_alphas)

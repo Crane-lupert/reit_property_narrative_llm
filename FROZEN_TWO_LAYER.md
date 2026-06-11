@@ -187,13 +187,13 @@ Per launch §8:
 
 ### 8.2 Meta-harness reception trigger
 
-User-explicit instruction: write `D:\vscode\meta-harness\audits\2026-05-19-F2-reit-property-narrative-llm-frozen-two-layer-reception.md` (this turn).
+User-explicit instruction: write `<internal>/meta-harness/audits\2026-05-19-F2-reit-property-narrative-llm-frozen-two-layer-reception.md` (this turn).
 
 ### 8.3 Personal alerts priority send
 
 Per launch §6 "Mechanical kill → priority alert":
 ```
-python D:/vscode/personal_alerts/alert.py reit_property_narrative_llm --priority --body "F2 Phase 1 close → frozen-two-layer per P1-K1 (0/24 PASS Bonferroni-24, F1-1 cell-min violation). Option D — directional finding (retail × optimistic 30d CAR -3.2% n=14) preserved as recovery anchor for next Real Estate pod instance. 0 Claude API calls / spend $0.59/$15."
+python <internal>/personal_alerts/alert.py reit_property_narrative_llm --priority --body "F2 Phase 1 close → frozen-two-layer per P1-K1 (0/24 PASS Bonferroni-24, F1-1 cell-min violation). Option D — directional finding (retail × optimistic 30d CAR -3.2% n=14) preserved as recovery anchor for next Real Estate pod instance. 0 Claude API calls / spend $0.59/$15."
 ```
 
 ### 8.4 Next instance launch readiness
@@ -218,5 +218,5 @@ Inconsistent with Phase 1 binding test outcome — not applicable.
 - Budget elapsed at close: $0.59 / $15 (3.9%)
 - Outcome: **frozen-two-layer** (Option D, P1-K1 strict reading)
 - 사용자 결정 commit hash: this commit
-- 다음 audit: `D:/vscode/meta-harness/audits/2026-05-19-F2-reit-property-narrative-llm-frozen-two-layer-reception.md` (meta-harness 내부 reception)
+- 다음 audit: `<internal>/meta-harness/audits/2026-05-19-F2-reit-property-narrative-llm-frozen-two-layer-reception.md` (meta-harness 내부 reception)
 - 외부 추가 deliverable: NONE (no gh push, no paper draft)

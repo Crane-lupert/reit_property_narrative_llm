@@ -18,12 +18,12 @@ from reit_property_narrative_llm.gate_k_subperiod import (
     phase_1_5_gate_k_check,
 )
 
-AUDIT_OUT = Path("D:/vscode/reit_property_narrative_llm/audits") / "phase_1_5_gate_k.json"
+AUDIT_OUT = Path("<internal>/reit_property_narrative_llm/audits") / "phase_1_5_gate_k.json"
 
 
 def main() -> int:
-    full_path = Path("D:/vscode/reit_property_narrative_llm/data/checkpoints/full_sample_summary.parquet")
-    sub_path = Path("D:/vscode/reit_property_narrative_llm/data/checkpoints/subperiod_summary.parquet")
+    full_path = Path("<internal>/reit_property_narrative_llm/data/checkpoints/full_sample_summary.parquet")
+    sub_path = Path("<internal>/reit_property_narrative_llm/data/checkpoints/subperiod_summary.parquet")
     if not (full_path.exists() and sub_path.exists()):
         print(f"DEFER: missing {full_path} or {sub_path}.")
         return 0

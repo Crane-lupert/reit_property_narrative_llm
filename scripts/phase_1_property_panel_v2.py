@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-_COORD = Path(os.environ.get("PORTFOLIO_COORD_ROOT", "D:/vscode/portfolio-coordination"))
+_COORD = Path(os.environ.get("PORTFOLIO_COORD_ROOT", "<internal>/portfolio-coordination"))
 sys.path.insert(0, str(_COORD / "shared-utils"))
 from dotenv import load_dotenv
 load_dotenv(_COORD / ".env")
@@ -21,7 +21,7 @@ from reit_property_narrative_llm.property_listing_extractor import (  # noqa: E4
     extract_property_tables_html,
 )
 
-DATA = Path("D:/vscode/reit_property_narrative_llm/data/checkpoints")
+DATA = Path("<internal>/reit_property_narrative_llm/data/checkpoints")
 
 
 def _safe_iter(ftype: str):

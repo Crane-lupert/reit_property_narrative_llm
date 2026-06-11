@@ -23,7 +23,7 @@ from reit_property_narrative_llm.property_type_classifier import (
     vendor_distinct_class_sanity,
 )
 
-AUDIT_OUT = Path("D:/vscode/reit_property_narrative_llm/audits") / "phase_0_extraction_pilot.json"
+AUDIT_OUT = Path("<internal>/reit_property_narrative_llm/audits") / "phase_0_extraction_pilot.json"
 
 
 def _eod_dry_run() -> dict:

@@ -17,7 +17,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-_COORD_SUTILS = Path("D:/vscode/portfolio-coordination/shared-utils")
+_COORD_SUTILS = Path("<internal>/portfolio-coordination/shared-utils")
 if str(_COORD_SUTILS) not in sys.path:
     sys.path.insert(0, str(_COORD_SUTILS))
 
