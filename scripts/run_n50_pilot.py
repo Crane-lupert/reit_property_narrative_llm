@@ -8,15 +8,17 @@ Output:
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, "D:/vscode/portfolio-coordination/shared-utils")
+_COORD = Path(os.environ.get("PORTFOLIO_COORD_ROOT", "D:/vscode/portfolio-coordination"))
+sys.path.insert(0, str(_COORD / "shared-utils"))
 from dotenv import load_dotenv
-load_dotenv("D:/vscode/portfolio-coordination/.env")
+load_dotenv(_COORD / ".env")
 
 from shared_utils.openrouter_client import OpenRouterClient  # noqa: E402
 

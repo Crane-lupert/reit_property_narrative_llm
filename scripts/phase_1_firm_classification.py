@@ -10,6 +10,7 @@ Budget: estimated ~$0.25 at $0.0002/call × 1221 calls.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
@@ -18,9 +19,10 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, "D:/vscode/portfolio-coordination/shared-utils")
+_COORD = Path(os.environ.get("PORTFOLIO_COORD_ROOT", "D:/vscode/portfolio-coordination"))
+sys.path.insert(0, str(_COORD / "shared-utils"))
 from dotenv import load_dotenv
-load_dotenv("D:/vscode/portfolio-coordination/.env")
+load_dotenv(_COORD / ".env")
 warnings.filterwarnings("ignore")
 
 from bs4 import BeautifulSoup  # noqa: E402

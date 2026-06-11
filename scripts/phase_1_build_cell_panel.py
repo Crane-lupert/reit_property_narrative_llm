@@ -19,6 +19,7 @@ event-study test. CAR integration is a Phase 1.5 task.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 from statistics import median
@@ -26,13 +27,14 @@ from statistics import median
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, "D:/vscode/portfolio-coordination/shared-utils")
+_COORD = Path(os.environ.get("PORTFOLIO_COORD_ROOT", "D:/vscode/portfolio-coordination"))
+sys.path.insert(0, str(_COORD / "shared-utils"))
 from dotenv import load_dotenv
-load_dotenv("D:/vscode/portfolio-coordination/.env")
+load_dotenv(_COORD / ".env")
 
 from reit_property_narrative_llm.pair_sufficiency_check import PROPERTY_TYPE_8_TO_4
 
-DATA = Path("D:/vscode/reit_property_narrative_llm/data/checkpoints")
+DATA = Path(__file__).resolve().parents[1] / "data" / "checkpoints"
 
 
 def consensus_label(group: pd.DataFrame) -> str:
